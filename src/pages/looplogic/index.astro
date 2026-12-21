@@ -89,14 +89,15 @@ const platformRows = [
   { feature: "Gas math and gas mixing", android: "Yes", ios: "Yes" },
   { feature: "Dashboard status (a reminder, not a clearance)", android: "Yes", ios: "Yes" },
   { feature: "Several rebreather units", android: "Yes", ios: "Yes" },
+  { feature: "Checklists per rebreather unit", android: "Yes", ios: "Yes" },
   { feature: "Scrubber and cell-expiry alerts", android: "Yes", ios: "Yes" },
   { feature: "CNS exposure alerts", android: "Yes", ios: "Not yet" },
   { feature: "Vibration and sound feedback", android: "Yes", ios: "Yes" },
   { feature: "Home screen widget", android: "Yes", ios: "Not yet" },
-  { feature: "Export and import of logs and checklists", android: "Yes", ios: "Not yet" },
+  { feature: "Export of logs and import of checklist steps", android: "Yes", ios: "Yes" },
   { feature: "Crash reports (release builds)", android: "Yes", ios: "Yes" },
   { feature: "English and Spanish", android: "Yes", ios: "Yes" },
-  { feature: "Full screen-reader pass", android: "In progress", ios: "In progress" },
+  { feature: "Screen-reader pass on a real device", android: "Yes", ios: "Yes" },
 ];
 
 const milestones = [
@@ -106,7 +107,7 @@ const milestones = [
   },
   {
     label: "iOS app",
-    detail: "Built on the same shared code and in preparation for a TestFlight alpha. See the table above for what it has today.",
+    detail: "Built on the same shared code and in alpha testing through TestFlight. See the table above for what it has today.",
   },
   {
     label: "Multi-CCR support",
@@ -126,7 +127,7 @@ const milestones = [
   },
   {
     label: "Accessibility groundwork",
-    detail: "Labels, live regions for safety banners, and contrast checks in every theme. A full screen-reader pass is still in progress.",
+    detail: "Labels, live regions for safety banners, and contrast checks in every theme. A screen-reader pass was done with TalkBack and VoiceOver on real devices; the known issues are on the changelog.",
   },
   {
     label: "Automated quality gates",
@@ -136,16 +137,12 @@ const milestones = [
 
 const roadmap = [
   {
-    title: "iOS TestFlight alpha",
-    detail: "Invite-only iOS builds through TestFlight. Tell us you're interested and which device you use.",
+    title: "iPad on real hardware",
+    detail: "The iPad layout has only been checked in the simulator. Tell us if you test on one.",
   },
   {
-    title: "Per-unit checklists",
-    detail: "A separate build, pre-dive and pre-jump checklist for each rebreather you dive.",
-  },
-  {
-    title: "Backup on iOS",
-    detail: "Import and export of logs and checklists, which Android already has.",
+    title: "Home screen widget on iOS",
+    detail: "The status widget (dive status, scrubber life and CNS), which Android already has.",
   },
   {
     title: "Decompression estimate",
@@ -218,8 +215,8 @@ const jsonLd = {
               <li class="rounded-full border border-emerald-400/20 bg-emerald-400/10 px-3 py-1 text-xs font-medium text-emerald-400">
                 Android · alpha testing
               </li>
-              <li class="rounded-full border border-amber-400/20 bg-amber-400/10 px-3 py-1 text-xs font-medium text-amber-400">
-                iOS · TestFlight alpha coming
+              <li class="rounded-full border border-emerald-400/20 bg-emerald-400/10 px-3 py-1 text-xs font-medium text-emerald-400">
+                iOS · TestFlight alpha
               </li>
             </ul>
             <div class="mt-6 flex flex-wrap items-center gap-4">
@@ -337,8 +334,8 @@ const jsonLd = {
           Android and iOS
         </h2>
         <p class="mb-5 max-w-2xl text-xs leading-relaxed text-ink-muted">
-          The iOS column describes the app as built. iOS is not open to testers yet, and some behavior there, such as
-          alerts, vibration and crash reporting, has so far only been checked in the simulator.
+          Both columns describe the 0.2.0 alpha. Android was checked on phones and a tablet; iOS was checked on an
+          iPhone, and on iPad only in the simulator.
         </p>
         <div
           role="region"

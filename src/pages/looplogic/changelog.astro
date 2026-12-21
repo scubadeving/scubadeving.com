@@ -5,12 +5,16 @@ import Footer from "../../components/Footer.astro";
 
 const entries = [
   {
-    version: "0.2.0 — Alpha (in preparation)",
+    version: "0.2.0 — Alpha (December 20, 2026)",
     label: "Current",
     items: [
       {
         type: "added",
-        text: "An iOS version of LoopLogic is being prepared for a TestFlight alpha: checklists, cell calibration and analytics, scrubber tracking, gas math and gas mixing, settings and the safety notice. It is not open to testers yet.",
+        text: "An iOS version of LoopLogic, in alpha testing through TestFlight: checklists, cell calibration and analytics, scrubber tracking, gas math and gas mixing, settings and the safety notice.",
+      },
+      {
+        type: "added",
+        text: "Per-unit checklists: each rebreather has its own build, pre-dive and pre-jump checklist (Android and iOS).",
       },
       {
         type: "added",
@@ -82,7 +86,7 @@ const entries = [
       },
       {
         type: "improved",
-        text: "Accessibility: labels, live regions for safety banners and the dive status badge, and contrast checks in every theme. A full screen-reader pass is still in progress.",
+        text: "Accessibility: labels, live regions for safety banners and the dive status badge, and contrast checks in every theme. Checked with TalkBack and VoiceOver on real devices. Known issues: TalkBack reads the warning banner twice, and at the largest text size on iPhone some labels are cut off.",
       },
       {
         type: "fixed",
@@ -94,7 +98,7 @@ const entries = [
       },
       {
         type: "fixed",
-        text: "iOS: Settings showed Import and Export rows that did nothing. They are hidden until backup is built.",
+        text: "iOS: Settings showed Import and Export rows that did nothing. They now export the full CSV log and import checklist steps through the Files app.",
       },
       {
         type: "fixed",
