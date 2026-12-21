@@ -55,11 +55,11 @@ export const products: Product[] = [
     name: "LoopLogic",
     tagline: "CCR operations & analytics",
     cardDescription:
-      "Purpose-built for closed-circuit rebreather divers. Pre-dive checklists, O₂ cell analytics, scrubber tracking and gas math, all offline-first. In alpha testing on Android, with an iOS alpha coming through TestFlight.",
+      "Purpose-built for closed-circuit rebreather divers. Pre-dive checklists, O₂ cell analytics, scrubber tracking and gas math, all offline-first. In alpha testing on Android and on iOS through TestFlight.",
     heroDescription:
-      "A companion for closed-circuit rebreather divers: pre-dive checklists, O₂ cell linearity testing and health analytics, scrubber tracking and gas math tools, all offline-first and all in one place. In alpha testing on Android, with an iOS alpha coming through TestFlight.",
+      "A companion for closed-circuit rebreather divers: pre-dive checklists, O₂ cell linearity testing and health analytics, scrubber tracking and gas math tools, all offline-first and all in one place. In alpha testing on Android and on iOS through TestFlight.",
     status: "in-development",
-    platform: "Android alpha — iOS alpha coming via TestFlight",
+    platform: "Android alpha — iOS alpha via TestFlight",
     brandColor: "#00BFA5",
     appIcon: "/icons/looplogic.png",
     features: [
@@ -106,7 +106,7 @@ export const products: Product[] = [
     ],
     cta: {
       heading: "Interested in alpha testing?",
-      body: "LoopLogic is in alpha testing on Android, and an iOS alpha is coming through TestFlight. If you're a CCR diver who wants to try it before public release, tell us which platform you use and which rebreather you dive.",
+      body: "LoopLogic is in alpha testing on Android and on iOS through TestFlight. If you're a CCR diver who wants to try it before public release, tell us which platform you use and which rebreather you dive.",
       emailSubject: "LoopLogic alpha interest",
       label: "Express interest",
     },
