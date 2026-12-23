@@ -119,38 +119,38 @@ export const products: Product[] = [
     name: "HydroVault",
     tagline: "scuba cylinder management",
     cardDescription:
-      "Track hydrostatic tests, VIP inspections, and O₂ service records for your scuba cylinders. Early development.",
+      "Track hydrostatic tests, VIP inspections, and O₂ service records for your scuba cylinders, with reminders before a test lapses. In development, not released yet.",
     heroDescription:
-      "Android app for tracking scuba cylinder maintenance — hydrostatic tests, visual inspections, and O₂ service records with automatic expiry alerts. Early development.",
+      "Android and iOS app for tracking scuba cylinder maintenance — hydrostatic tests, visual inspections, and O₂ service records, with reminders before a test lapses. In development, not released on either platform yet.",
     status: "in-development",
-    platform: "Android — iOS & more coming soon",
+    platform: "Android and iOS — in development, not released yet",
     brandColor: "#00B0FF",
     appIcon: "/icons/hydrovault.png",
     features: [
       {
         title: "Cylinder records",
         description:
-          "Maintain a complete inventory of every cylinder you own — material, fill pressure, manufacture date, and serial number.",
+          "Maintain a complete inventory of every cylinder you own — spec, material, working pressure, manufacture date, serial number, and photos.",
       },
       {
         title: "Service history",
         description:
-          "Full log of hydrostatic tests, VIP inspections, and O₂ clean service events — every entry timestamped and stored offline.",
+          "Full log of hydrostatic tests, VIP inspections, O₂ cleans, and fills — every entry dated, with photos, and stored on your device.",
       },
       {
         title: "Expiry alerts",
         description:
-          "Automatic reminders before hydro or VIP certificates expire, based on DOT and EN inspection intervals.",
+          "Reminders before a hydro test, VIP, or O₂ clean lapses — when it comes due, 30 and 7 days before, and on the last valid day.",
       },
       {
         title: "Regulatory specs built in",
         description:
-          "Supports both NA (DOT) and European (EN 1975 / EN 1964) standards. Inspection intervals derived from spec, not manual input.",
+          "DOT and Transport Canada specs use a 5-year hydro and a 12-month VIP. EN 1964, EN 1975, and EN ISO 11119-3 use a 30-month visual inspection and a cautious 5-year hydro, which your national rule may extend. A service record can set its own next due date.",
       },
     ],
     cta: {
       heading: "Stay in the loop",
-      body: "HydroVault is in early development. If you manage your own scuba gear and want to follow along or share what you'd want from this kind of tool, get in touch.",
+      body: "HydroVault is in development and not released yet. If you manage your own scuba gear and want to follow along or share what you'd want from this kind of tool, get in touch.",
       emailSubject: "HydroVault interest",
       label: "Get in touch",
     },
