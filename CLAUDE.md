@@ -49,6 +49,6 @@ npm run preview  # preview built output
 ## Sibling projects
 
 - **LoopLogic** — `~/Projects/sd/LoopLogic` (Android, Kotlin/Compose) — `in-development`, approaching alpha/beta
-- **HydroVault** — `~/Projects/sd/HydroVault` (Android, Kotlin/Compose) — `in-development`, early stage
+- **HydroVault** — `~/Projects/sd/HydroVault` (Android and iOS, Kotlin Multiplatform/Compose) — `in-development`, not released on either platform
 
 Both appear as product cards on the homepage. LoopLogic is listed first (further along). Keep descriptions and status in sync with actual shipping state.

@@ -10,9 +10,9 @@ const product = products.find((p) => p.id === "hydrovault")!;
 const otherProducts = products.filter((p) => p.id !== "hydrovault");
 
 const standards = [
-  { label: "DOT (US/NA)", detail: "12-month VIP cycle. SP 14743 SCBA/SCUBA exemptions." },
-  { label: "EN 1975 (EU)", detail: "Aluminium alloy cylinders. 30-month inspection interval." },
-  { label: "EN 1964 (EU)", detail: "Steel cylinders. 30-month inspection interval." },
+  { label: "DOT (US/NA)", detail: "5-year hydro, 12-month VIP cycle. Transport Canada specs use the same intervals. SP 14743 SCBA/SCUBA exemptions." },
+  { label: "EN 1975 (EU)", detail: "Aluminium alloy cylinders. 30-month visual inspection. Hydro is shown at 5 years, a cautious default your national rule may extend." },
+  { label: "EN 1964 (EU)", detail: "Steel cylinders. 30-month visual inspection. Hydro is shown at 5 years, a cautious default your national rule may extend." },
   { label: "CGA C-1", detail: "Methods for hydrostatic testing per CGA standard." },
 ];
 
@@ -30,8 +30,16 @@ const milestones = [
     detail: "Type-safe local database. All records stored offline with no cloud dependency.",
   },
   {
-    label: "KMP-ready from day one",
-    detail: "Architecture designed for Kotlin Multiplatform — adding iOS or web requires no domain rewrites.",
+    label: "Android and iOS from one codebase",
+    detail: "Built with Kotlin Multiplatform and Compose Multiplatform. The Android app runs on a phone; the iOS app runs on the iPhone simulator and has not been on a real iPhone yet.",
+  },
+  {
+    label: "Expiry reminders",
+    detail: "Notifications when a hydro test, VIP, or O₂ clean comes due, 30 and 7 days before it lapses, and on the last valid day.",
+  },
+  {
+    label: "Photos",
+    detail: "Attach camera or library photos to a cylinder or a service record. They are kept in the app's own storage.",
   },
   {
     label: "CI pipeline running",
@@ -41,8 +49,8 @@ const milestones = [
 
 const roadmap = [
   {
-    title: "Expiry notifications",
-    detail: "Push alerts before hydro or VIP certificates expire — no manual calendar reminders.",
+    title: "First test builds",
+    detail: "Signed builds for Android and iOS that people outside the studio can install.",
   },
   {
     title: "Import & export",
@@ -53,8 +61,8 @@ const roadmap = [
     detail: "Multi-cylinder tracking for dive shops, instructors, and technical divers with large inventories.",
   },
   {
-    title: "iOS & more",
-    detail: "Pure-Kotlin domain from the start — non-Android targets are a planned platform milestone.",
+    title: "Metric units",
+    detail: "Litres and bar next to cubic feet and PSI. The app is imperial-only today.",
   },
 ];
 
@@ -64,7 +72,7 @@ const jsonLd = {
   name: product.name,
   description: product.heroDescription,
   applicationCategory: "UtilitiesApplication",
-  operatingSystem: "Android",
+  operatingSystem: "Android, iOS",
   author: {
     "@type": "Organization",
     name: "scubadeving",
@@ -75,7 +83,7 @@ const jsonLd = {
 
 <Layout
   title="HydroVault — scuba cylinder management"
-  description="Track hydrostatic tests, VIP inspections, and O₂ service records for your scuba cylinders. Automatic expiry alerts, offline-first, on Android."
+  description="Track hydrostatic tests, VIP inspections, and O₂ service records for your scuba cylinders. Reminders before a test lapses, offline-first, for Android and iOS. In development."
   ogImage="/og-hydrovault.png"
   jsonLd={jsonLd}
 >
@@ -192,8 +200,8 @@ const jsonLd = {
         <div class="grid gap-3 sm:grid-cols-3">
           {[
             { label: "No account required", detail: "Nothing to sign up for. Open the app and start logging your cylinders." },
-            { label: "Offline-first", detail: "All records stay on your device. No cloud, no subscription, no data risk." },
-            { label: "Regulatory specs built in", detail: "Inspection intervals derived from DOT and EN standards — not manual input." },
+            { label: "Offline-first", detail: "All records stay on your device. No cloud, no subscription." },
+            { label: "Regulatory specs built in", detail: "Inspection intervals come from the cylinder's DOT, TC, or EN spec — not manual input." },
           ].map((item) => (
             <div class="rounded-2xl border border-surface-border bg-surface-raised p-4">
               <p class="text-sm font-medium text-ink">{item.label}</p>
