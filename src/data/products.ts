@@ -11,6 +11,8 @@ export interface ProductCta {
   heading: string;
   body: string;
   emailSubject: string;
+  /** Optional prefilled email body: lines for the sender to fill in */
+  emailBody?: string;
   label: string;
 }
 
@@ -108,6 +110,8 @@ export const products: Product[] = [
       heading: "Interested in alpha testing?",
       body: "LoopLogic is in alpha testing on Android and on iOS through TestFlight. If you're a CCR diver who wants to try it before public release, tell us which platform you use and which rebreather you dive.",
       emailSubject: "LoopLogic alpha interest",
+      emailBody:
+        "Platform (Android or iPhone):\nEmail address for the invite:\nRebreather you dive:\n",
       label: "Express interest",
     },
     notice:
