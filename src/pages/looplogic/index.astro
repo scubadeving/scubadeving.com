@@ -64,6 +64,33 @@ const shots = [
   },
 ];
 
+const iosShots = [
+  {
+    src: "/screenshots/looplogic/ios-dashboard.webp",
+    alt: "LoopLogic dashboard on iPhone: a grey pending banner for cell 1 calibration, a Get ready to dive list with three of four steps done, and three cells each with a Calibrate button.",
+    title: "Dashboard",
+    caption: "A setup list and a pending banner until each new cell has a linearity test. Nothing is marked ready before then.",
+  },
+  {
+    src: "/screenshots/looplogic/ios-consumables-tools.webp",
+    alt: "LoopLogic on iPhone: the build checklist at zero of five steps, a scrubber stack timer with 180 minutes remaining, and links to Gas Math and Gas Mixing.",
+    title: "Scrubber and tools",
+    caption: "The scrubber timer sits next to the build checklist, with Gas Math and Gas Mixing marked experimental.",
+  },
+  {
+    src: "/screenshots/looplogic/ios-gas-mixing.webp",
+    alt: "Gas mixing on iPhone: a partial pressure nitrox blend from 0 PSI at 21 percent oxygen to 3000 PSI at 32 percent, with the oxygen fill pressure and the top-up with air pressure shown.",
+    title: "Gas mixing",
+    caption: "Work out the fill steps for a nitrox or trimix blend. Results are for reference only.",
+  },
+  {
+    src: "/screenshots/looplogic/ios-cells.webp",
+    alt: "Cell configuration on iPhone: three oxygen cells listed with serial numbers, each marked Needs calibration with a Run Linearity Test button.",
+    title: "Cells",
+    caption: "Register each cell and run its linearity test. A new cell stays flagged until it is calibrated.",
+  },
+];
+
 const steps = [
   {
     n: "1",
@@ -244,10 +271,12 @@ const jsonLd = {
         <h2 id="screens-heading" class="mb-6 text-xs font-medium uppercase tracking-widest text-ink-muted">
           See it
         </h2>
-        <ScreenshotGallery shots={shots} label="LoopLogic screenshots, scroll sideways to see more" />
+        <ScreenshotGallery shots={shots} label="LoopLogic screenshots on Android, scroll sideways to see more" />
+        <p class="mb-3 mt-8 text-xs font-medium uppercase tracking-widest text-ink-muted">On iPhone</p>
+        <ScreenshotGallery shots={iosShots.map((s) => ({ ...s, width: 216, height: 470 }))} label="LoopLogic screenshots on iPhone, scroll sideways to see more" />
         <p class="mt-3 text-xs leading-relaxed text-ink-muted">
-          Screenshots are from the Android alpha with sample data (cell serials and readings are made up). The iOS app
-          follows the same design.
+          Android screenshots are from the alpha and iPhone screenshots are from a test build in the iOS simulator. All
+          use sample data: cell serials and readings are made up.
         </p>
       </section>
 
