@@ -147,6 +147,26 @@ export const products: Product[] = [
         description:
           "DOT and Transport Canada specs use a 5-year hydro and a 12-month VIP. EN 1964, EN 1975, and EN ISO 11119-3 use a 30-month visual inspection and a cautious 5-year hydro, which your national rule may extend. A service record can set its own next due date.",
       },
+      {
+        title: "Status at a glance and search",
+        description:
+          "See how many cylinders are expired, due, valid or condemned, soonest due first. Search by nickname, serial number, manufacturer or owner, and search the service log.",
+      },
+      {
+        title: "Inspection PDF and sticker punch",
+        description:
+          "Share a visual inspection record as a PDF that follows the evaluation form, and see what to punch on the shop sticker.",
+      },
+      {
+        title: "Backup file",
+        description:
+          "Export every cylinder and service record, with photos if you want, and import them on another phone, Android or iOS.",
+      },
+      {
+        title: "Metric or imperial",
+        description:
+          "Choose PSI, cubic feet and pounds, or bar, litres and kilograms. What is stored does not change.",
+      },
     ],
     cta: {
       heading: "Stay in the loop",
