@@ -11,3 +11,7 @@ export const helloEmail = "hello@scubadeving.com";
 export const betaEmail = "beta@scubadeving.com";
 export const supportEmail = "support@scubadeving.com";
 export const pressEmail = "press@scubadeving.com";
+
+/** A mailto link to the beta mailbox with the subject, and optionally a body, filled in. */
+export const betaMailto = (subject: string, body?: string): string =>
+  `mailto:${betaEmail}?subject=${encodeURIComponent(subject)}${body ? `&body=${encodeURIComponent(body)}` : ""}`;

@@ -5,7 +5,7 @@ import Footer from "../../components/Footer.astro";
 import ProductCard from "../../components/ProductCard.astro";
 import ScreenshotGallery from "../../components/ScreenshotGallery.astro";
 import { products, statusLabel, statusColor } from "../../data/products";
-import { looplogicDiscordUrl } from "../../data/site";
+import { looplogicDiscordUrl, betaMailto } from "../../data/site";
 
 const product = products.find((p) => p.id === "looplogic")!;
 const otherProducts = products.filter((p) => p.id !== "looplogic");
@@ -248,7 +248,7 @@ const jsonLd = {
             </ul>
             <div class="mt-6 flex flex-wrap items-center gap-4">
               <a
-                href={`mailto:beta@scubadeving.com?subject=${encodeURIComponent(product.cta.emailSubject)}`}
+                href={betaMailto(product.cta.emailSubject, product.cta.emailBody)}
                 class="inline-flex items-center rounded-lg bg-accent px-4 py-2 text-sm font-medium text-surface transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               >
                 {product.cta.label} <span aria-hidden="true" class="ml-1.5">→</span>
@@ -460,7 +460,7 @@ const jsonLd = {
           <p class="mt-2 text-sm leading-relaxed text-ink-muted">{product.cta.body}</p>
           <div class="mt-4 flex flex-wrap items-center gap-6">
             <a
-              href={`mailto:beta@scubadeving.com?subject=${encodeURIComponent(product.cta.emailSubject)}`}
+              href={betaMailto(product.cta.emailSubject, product.cta.emailBody)}
               class="rounded text-sm font-medium text-accent hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               {product.cta.label} <span aria-hidden="true">→</span>
