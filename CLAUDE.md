@@ -70,12 +70,9 @@ npm test             # Playwright
 
 ### Running tests locally
 
-Astro 7's `dev` and `preview` detach from the shell, which makes Playwright's `webServer` setting report "exited early", so `npm test` fails on a laptop. CI is fine. To run the suite locally:
+`npm test` starts its own dev server on port 4390 (override with `TEST_PORT`), runs the suite, and stops it. It does not reuse a server already running on 4321, so it always tests the checkout you ran it in. If its port is busy it fails with "already used" instead of testing someone else's server.
 
-1. In the worktree you are testing, `npm run build`, then `npx astro preview --port <free port>`.
-2. Check the served page is yours: `curl` it for something you just changed. Preview state is shared through `node_modules`, so a symlinked `node_modules` serves another worktree's build. Give each worktree its own `npm install`.
-3. Run Playwright with a throwaway config outside the repo whose `baseURL` is that port, importing `@playwright/test` from this worktree.
-4. Stop only the server you started: `npx astro preview stop` from the same worktree.
+Astro 7 detaches `dev` and `preview` into the background when an AI agent runs them, which made Playwright report "exited early". The test config passes `--ignore-lock`, which keeps the server in the foreground. If you start a server yourself from an agent shell, `npx astro preview --port <free port>` still detaches; stop only the one you started with `npx astro preview stop` from the same worktree, and check with `curl` that it serves your build, because preview state is shared through `node_modules` and a symlinked `node_modules` serves another worktree's build. Give each worktree its own `npm install`.
 
 ## Content rules
 
