@@ -3,6 +3,7 @@ import Layout from "../../layouts/Layout.astro";
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
 import ProductCard from "../../components/ProductCard.astro";
+import ScreenshotGallery from "../../components/ScreenshotGallery.astro";
 import { products, statusLabel, statusColor } from "../../data/products";
 import { hydrovaultDiscordUrl } from "../../data/site";
 
@@ -87,6 +88,33 @@ const jsonLd = {
     url: "https://scubadeving.com",
   },
 };
+
+const shots = [
+  {
+    src: "/screenshots/hydrovault/gear-list.webp",
+    alt: "HydroVault gear list on Android: search box, filters for All 5, Expired 1 and Valid 4, and cylinder cards with VIP and hydro badges. One cylinder shows an expired visual inspection and a valid hydro test.",
+    title: "Every cylinder, at a glance",
+    caption: "Green means valid and red means expired, with the days left or overdue. Filter to what needs attention.",
+  },
+  {
+    src: "/screenshots/hydrovault/cylinder-history.webp",
+    alt: "Cylinder detail on Android: specifications including manufacturer, hydro and visual dates and expiry dates, then a service history with a passed visual inspection and a passed hydrostatic test.",
+    title: "Specs and history in one place",
+    caption: "Manufacturer, spec, test dates and expiries, plus every inspection you have logged for that cylinder.",
+  },
+  {
+    src: "/screenshots/hydrovault/service-log.webp",
+    alt: "Service log on Android: records grouped by cylinder, each with a record type such as O2 cleaning or visual inspection, a Passed badge, the date and the shop.",
+    title: "One log for the whole fleet",
+    caption: "Search by cylinder, technician, facility or notes. Records are grouped by cylinder.",
+  },
+  {
+    src: "/screenshots/hydrovault/settings.webp",
+    alt: "HydroVault settings on Android: imperial or metric units, and test intervals for the United States and Canada, Europe and the UK, or Australia.",
+    title: "Intervals follow where you dive",
+    caption: "Pick the rules for where your cylinders are filled. HydroVault is a record, not a ruling.",
+  },
+].map((s) => ({ ...s, width: 216, height: 384 }));
 ---
 
 <Layout
@@ -147,15 +175,16 @@ const jsonLd = {
         </div>
       </section>
 
-      <!-- Screenshot strip (placeholder) -->
-      <section class="mb-20">
-        <div class="flex gap-4 overflow-x-auto pb-2">
-          {[1, 2, 3].map(() => (
-            <div class="flex h-[480px] w-[220px] shrink-0 items-center justify-center rounded-2xl border border-surface-border bg-surface-raised text-xs text-ink-muted">
-              screenshot
-            </div>
-          ))}
-        </div>
+      <!-- Screenshots -->
+      <section class="mb-20" aria-labelledby="screens-heading">
+        <h2 id="screens-heading" class="mb-6 text-xs font-medium uppercase tracking-widest text-ink-muted">
+          See it
+        </h2>
+        <ScreenshotGallery shots={shots} label="HydroVault screenshots on Android, scroll sideways to see more" />
+        <p class="mt-3 text-xs leading-relaxed text-ink-muted">
+          Screenshots are from a test build on Android with sample data: the cylinders, serials and shop names are made
+          up.
+        </p>
       </section>
 
       <!-- Who it's for -->

@@ -4,6 +4,9 @@ export interface Shot {
   alt: string;
   title: string;
   caption: string;
+  // Rendered size in CSS pixels. Defaults to 216x480, the Android phone ratio.
+  width?: number;
+  height?: number;
 }
 
 interface Props {
@@ -27,8 +30,8 @@ const { shots, label } = Astro.props;
           <img
             src={shot.src}
             alt={shot.alt}
-            width="216"
-            height="480"
+            width={shot.width ?? 216}
+            height={shot.height ?? 480}
             loading="lazy"
             decoding="async"
             class="rounded-2xl border border-surface-border"
