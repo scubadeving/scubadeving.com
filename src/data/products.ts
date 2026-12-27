@@ -143,9 +143,9 @@ export const products: Product[] = [
           "Reminders before a hydro test, VIP, or O₂ clean lapses — when it comes due, 30 and 7 days before, and on the last valid day.",
       },
       {
-        title: "Regulatory specs built in",
+        title: "Intervals follow where you dive",
         description:
-          "DOT and Transport Canada specs use a 5-year hydro and a 12-month VIP. EN 1964, EN 1975, and EN ISO 11119-3 use a 30-month visual inspection and a cautious 5-year hydro, which your national rule may extend. A service record can set its own next due date.",
+          "Choose the United States and Canada, Europe and the UK, or Australia in Settings and every cylinder uses that region's test intervals. A service record can set its own next due date, which applies when it is earlier.",
       },
       {
         title: "Status at a glance and search",

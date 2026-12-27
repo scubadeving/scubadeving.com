@@ -9,11 +9,11 @@ import { hydrovaultDiscordUrl } from "../../data/site";
 const product = products.find((p) => p.id === "hydrovault")!;
 const otherProducts = products.filter((p) => p.id !== "hydrovault");
 
-const standards = [
-  { label: "DOT (US/NA)", detail: "5-year hydro, 12-month VIP cycle. Transport Canada specs use the same intervals. SP 14743 SCBA/SCUBA exemptions." },
-  { label: "EN 1975 (EU)", detail: "Aluminium alloy cylinders. 30-month visual inspection. Hydro is shown at 5 years, a cautious default your national rule may extend." },
-  { label: "EN 1964 (EU)", detail: "Steel cylinders. 30-month visual inspection. Hydro is shown at 5 years, a cautious default your national rule may extend." },
-  { label: "CGA C-1", detail: "Methods for hydrostatic testing per CGA standard." },
+const regions = [
+  { label: "United States and Canada", detail: "Hydro test every 5 years and visual inspection every 12 months. The Transport Canada figures have not been checked against their source yet." },
+  { label: "Europe and the UK", detail: "Visual inspection every 30 months and hydro test every 5 years. The 5-year hydro is a cautious default: national rules can allow longer, and the 30 months follows common practice rather than each country's rule." },
+  { label: "Australia", detail: "Hydro test and visual inspection every 12 months, the widely published figure. It has not been checked against the Australian Standards yet." },
+  { label: "Discontinued specifications", detail: "A cylinder stamped with a discontinued DOT or ICC specification shows MUST CONDEMN whatever its test dates." },
 ];
 
 const milestones = [
@@ -173,13 +173,13 @@ const jsonLd = {
         </div>
       </section>
 
-      <!-- Supported standards -->
+      <!-- Test intervals by region -->
       <section class="mb-20">
         <h2 class="mb-4 text-xs font-medium uppercase tracking-widest text-ink-muted">
-          Supported standards
+          Test intervals by region
         </h2>
         <div class="grid gap-3 sm:grid-cols-2">
-          {standards.map((s) => (
+          {regions.map((s) => (
             <div class="rounded-2xl border border-surface-border bg-surface-raised p-4">
               <p class="text-sm font-medium text-ink">{s.label}</p>
               <p class="mt-1 text-xs leading-relaxed text-ink-muted">{s.detail}</p>
@@ -209,7 +209,7 @@ const jsonLd = {
           {[
             { label: "No account required", detail: "Nothing to sign up for. Open the app and start logging your cylinders." },
             { label: "Offline-first", detail: "All records stay on your device. No cloud, no subscription." },
-            { label: "Regulatory specs built in", detail: "Inspection intervals come from the cylinder's DOT, TC, or EN spec — not manual input." },
+            { label: "Intervals follow your region", detail: "Choose where you dive in Settings and every cylinder uses that region's test intervals." },
           ].map((item) => (
             <div class="rounded-2xl border border-surface-border bg-surface-raised p-4">
               <p class="text-sm font-medium text-ink">{item.label}</p>
