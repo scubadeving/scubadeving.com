@@ -65,3 +65,10 @@ test("footer privacy link navigates to /privacy", async ({ page }) => {
   await page.click('footer a[href="/privacy"]');
   await expect(page).toHaveURL("/privacy");
 });
+
+// The LoopLogic app links to this path from its About screen.
+test("/looplogic/discord redirects to the Discord invite", async ({ request }) => {
+  const res = await request.get("/looplogic/discord");
+  expect(res.ok()).toBe(true);
+  expect(await res.text()).toContain("https://discord.gg/faFEbYZtX");
+});
