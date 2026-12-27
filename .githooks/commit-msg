@@ -1,0 +1,18 @@
+#!/bin/sh
+first_line=$(head -1 "$1")
+
+# Skip validation for merge, fixup, and squash commits
+case "$first_line" in
+    Merge*|fixup!*|squash!*) exit 0 ;;
+esac
+
+pattern='^(feat|fix|infra|chore|ci|docs|refactor|test|perf|build|revert)(\(.+\))?: .{1,100}$'
+if ! echo "$first_line" | grep -qE "$pattern"; then
+    echo ""
+    echo "  Invalid commit message format."
+    echo "  Expected: <type>: <description>"
+    echo "  Types: feat, fix, infra, chore, ci, docs, refactor, test, perf, build, revert"
+    echo "  Example: feat: add O2 sensor calibration screen"
+    echo ""
+    exit 1
+fi

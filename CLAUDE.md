@@ -52,3 +52,9 @@ npm run preview  # preview built output
 - **HydroVault** — `~/Projects/sd/HydroVault` (Android and iOS, Kotlin Multiplatform/Compose) — `in-development`, not released on either platform
 
 Both appear as product cards on the homepage. LoopLogic is listed first (further along). Keep descriptions and status in sync with actual shipping state.
+
+## Commits
+
+- One line per commit: `<type>: <description>`, description up to 100 characters. Types: feat fix infra
+  chore ci docs refactor test perf build revert. A scope is allowed, e.g. `fix(sdk): ...`.
+- Enable the format check once per clone: `git config core.hooksPath .githooks`.
