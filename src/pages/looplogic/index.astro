@@ -164,7 +164,7 @@ const jsonLd = {
   name: product.name,
   description: product.heroDescription,
   applicationCategory: "UtilitiesApplication",
-  operatingSystem: "Android",
+  operatingSystem: "Android, iOS",
   screenshot: shots.map((shot) => `https://scubadeving.com${shot.src}`),
   author: {
     "@type": "Organization",
@@ -176,7 +176,7 @@ const jsonLd = {
 
 <Layout
   title="LoopLogic — CCR operations & analytics"
-  description="Purpose-built for closed-circuit rebreather divers. Pre-dive checklists, O₂ cell analytics, and scrubber tracking — offline-first, on Android."
+  description="Purpose-built for closed-circuit rebreather divers. Pre-dive checklists, O₂ cell analytics, and scrubber tracking — offline-first, on Android and iOS."
   ogImage="/og-looplogic.png"
   jsonLd={jsonLd}
 >
