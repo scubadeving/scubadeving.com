@@ -1,0 +1,262 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+import {
+  looplogicDiscordUrl,
+  looplogicBugFormUrl,
+  looplogicFeatureFormUrl,
+  looplogicExitFormUrl,
+  supportEmail,
+} from "../../data/site";
+
+const brandColor = "#00BFA5";
+
+const inScope = [
+  "Pre-dive checklist templates for common rebreathers, with steps that unlock in order and your own checklist for each unit",
+  "O₂ cell health tracking: calibration, linearity and drift over time",
+  "Scrubber usage tracking against a default duration for your unit type",
+  "Gas math and gas mixing tools, including CNS/OTU, best mix, gas density and a surface interval",
+  "Optional alerts for scrubber capacity and O₂ cell expiry, and for CNS exposure on Android",
+  "Several CCR units in one app, with cell, scrubber and maintenance records kept per unit",
+  "Metric and imperial units, in English or Spanish",
+  "A home screen widget with your dive status, on Android",
+];
+
+const platforms = [
+  {
+    name: "Android",
+    channel: "Firebase App Distribution",
+    steps: [
+      "Look for an email from Firebase App Distribution, sent to the address you gave us, inviting you to test LoopLogic.",
+      "Open it on your Android phone and follow its link to accept the invitation. You may be asked to sign in with a Google account.",
+      "Install the build as the invitation directs. Android may ask you to allow installs from that source once.",
+      "When a new build is ready you get another email from Firebase. Install it over the old one.",
+    ],
+  },
+  {
+    name: "iPhone",
+    channel: "TestFlight",
+    steps: [
+      "Look for an email or message from TestFlight inviting you to test LoopLogic.",
+      "Install the TestFlight app from the App Store if you do not have it, then open the invitation on your iPhone.",
+      "Tap Accept, then Install. The first build of each version can wait for Apple's beta review before it appears.",
+      "TestFlight tells you when a new build is ready. Update it from there.",
+    ],
+  },
+];
+
+const expectations = [
+  "This is alpha software and it has bugs. Some are known. Use it as you would on a real dive day and report what you find.",
+  "If a build ever has to reset your data, we say so in Discord before it ships.",
+  "Bug reports are acknowledged quickly during active testing, and fixes ship in the next build.",
+  "Your feedback shapes what is built next. The feature request form has a priority field. Use it honestly.",
+  "If you are done testing, the exit survey helps more than going quiet.",
+];
+
+const notYet = [
+  "A Bühlmann decompression estimate is built but switched off in every build until it has been checked against a trusted planner.",
+  "On iPhone, there is no home screen widget and no CNS exposure alerts yet.",
+];
+---
+
+<Layout
+  title="LoopLogic Alpha — Tester Welcome"
+  description="Everything you need to get started as a LoopLogic alpha tester: how to install on Android and iPhone, how to report bugs, and where to give feedback."
+  ogImage="/og-looplogic.png"
+  noIndex
+>
+  <div class="mx-auto max-w-4xl px-6 py-24">
+
+    <Header showBack={true} />
+
+    <main>
+
+      <!-- Hero -->
+      <section class="mb-20">
+        <p class="mb-3 text-xs font-medium uppercase tracking-widest text-ink-muted">
+          scubadeving · alpha programme
+        </p>
+        <div class="flex flex-wrap items-center gap-3">
+          <h1 class="font-mono text-4xl font-medium tracking-tight text-ink sm:text-5xl">
+            LoopLogic
+          </h1>
+          <span
+            class="rounded-full border px-2.5 py-0.5 text-xs font-medium"
+            style={`color: ${brandColor}; background: ${brandColor}18; border-color: ${brandColor}38;`}
+          >
+            Alpha
+          </span>
+        </div>
+        <p class="mt-4 max-w-xl text-base leading-relaxed text-ink-muted">
+          Welcome, and thank you for testing. This page covers how to get the app on your phone,
+          how to report what is broken, and how to tell us what to build next.
+        </p>
+        <p class="mt-4 max-w-xl text-sm leading-relaxed text-ink-muted">
+          LoopLogic is a planning and record-keeping tool. It is not a dive computer and is never
+          a substitute for one. Check everything it shows you.
+        </p>
+      </section>
+
+      <!-- What's in scope -->
+      <section class="mb-16">
+        <h2 class="mb-5 text-xs font-medium uppercase tracking-widest text-ink-muted">
+          What you are testing
+        </h2>
+        <ul class="space-y-2.5">
+          {inScope.map((item) => (
+            <li class="flex items-start gap-3 text-sm leading-relaxed text-ink-muted">
+              <span class="mt-[3px] shrink-0 text-[10px]" style={`color: ${brandColor}`} aria-hidden="true">✓</span>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+        <p class="mt-5 text-sm font-medium text-ink">Not yet</p>
+        <ul class="mt-2 space-y-2.5">
+          {notYet.map((item) => (
+            <li class="flex items-start gap-3 text-sm leading-relaxed text-ink-muted">
+              <span class="mt-[3px] shrink-0 text-[10px] text-ink-muted" aria-hidden="true">–</span>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <!-- Getting the app -->
+      <section class="mb-16">
+        <h2 class="mb-5 text-xs font-medium uppercase tracking-widest text-ink-muted">
+          Getting the app
+        </h2>
+        <p class="mb-6 text-sm leading-relaxed text-ink-muted">
+          Builds are invitation-only for now: Android through Firebase App Distribution and iPhone
+          through TestFlight. Invitations go to the email address you gave us. If nothing arrives,
+          check your spam folder, then write to{" "}
+          <a
+            href={`mailto:${supportEmail}`}
+            class="rounded text-accent underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          >{supportEmail}</a>.
+        </p>
+        <div class="grid gap-4 sm:grid-cols-2">
+          {platforms.map((platform) => (
+            <div class="rounded-2xl border border-surface-border bg-surface-raised p-5">
+              <p class="text-sm font-medium text-ink">{platform.name}</p>
+              <p class="mt-0.5 text-xs text-ink-muted">{platform.channel}</p>
+              <ol class="mt-4 space-y-3">
+                {platform.steps.map((step, i) => (
+                  <li class="flex items-start gap-3 text-sm leading-relaxed text-ink-muted">
+                    <span class="shrink-0 font-mono text-xs font-medium" style={`color: ${brandColor}`}>{i + 1}</span>
+                    <span>{step}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          ))}
+        </div>
+        <p class="mt-5 text-sm leading-relaxed text-ink-muted">
+          <span class="font-medium text-ink">Finding your version:</span>{" "}
+          open Settings → About in the app and read the version and build number. The bug report
+          link in About fills them in for you.
+        </p>
+      </section>
+
+      <!-- Reporting bugs -->
+      <section class="mb-16">
+        <h2 class="mb-5 text-xs font-medium uppercase tracking-widest text-ink-muted">
+          Reporting bugs
+        </h2>
+        <div class="rounded-2xl border border-surface-border bg-surface-raised p-5">
+          <p class="text-sm leading-relaxed text-ink-muted">
+            The quickest way is Settings → About, then Report a bug in the Feedback section. It opens the bug
+            form with your app version, platform and device already filled in. Steps to reproduce
+            and a screenshot make a real difference to how fast something gets fixed.
+          </p>
+          <div class="mt-4 flex flex-wrap gap-4">
+            <a
+              href={looplogicBugFormUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="rounded text-sm font-medium text-accent hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
+              Bug report form <span aria-hidden="true">→</span>
+            </a>
+            <a
+              href={looplogicDiscordUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="rounded text-sm text-ink-muted hover:text-ink hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
+              #looplogic-feedback on Discord <span aria-hidden="true">→</span>
+            </a>
+          </div>
+          <p class="mt-4 text-xs leading-relaxed text-ink-muted">
+            For a quick question or anything that does not need a full report, post in Discord.
+          </p>
+        </div>
+      </section>
+
+      <!-- Feedback -->
+      <section class="mb-16">
+        <h2 class="mb-5 text-xs font-medium uppercase tracking-widest text-ink-muted">
+          Feedback and feature requests
+        </h2>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div class="rounded-2xl border border-surface-border bg-surface-raised p-5">
+            <p class="text-sm font-medium text-ink">General feedback</p>
+            <p class="mt-2 text-sm leading-relaxed text-ink-muted">
+              Post in{" "}
+              <a
+                href={looplogicDiscordUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="rounded text-accent underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              >#looplogic-feedback</a>{" "}
+              on Discord. Impressions, confusion, things you liked: anything goes.
+            </p>
+          </div>
+          <div class="rounded-2xl border border-surface-border bg-surface-raised p-5">
+            <p class="text-sm font-medium text-ink">Feature requests</p>
+            <p class="mt-2 text-sm leading-relaxed text-ink-muted">
+              Use the{" "}
+              <a
+                href={looplogicFeatureFormUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="rounded text-accent underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              >feature request form</a>.
+              Specific use cases land better than general ideas.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- What to expect -->
+      <section class="mb-16">
+        <h2 class="mb-5 text-xs font-medium uppercase tracking-widest text-ink-muted">
+          What to expect
+        </h2>
+        <ul class="space-y-3">
+          {expectations.map((item) => (
+            <li class="flex items-start gap-3 text-sm leading-relaxed text-ink-muted">
+              <span class="mt-[3px] shrink-0 text-[10px] text-ink-muted" aria-hidden="true">–</span>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+        <p class="mt-5 text-sm leading-relaxed text-ink-muted">
+          When you are done, the{" "}
+          <a
+            href={looplogicExitFormUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="rounded text-accent underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          >exit survey</a>{" "}
+          takes a few minutes.
+        </p>
+      </section>
+
+    </main>
+
+    <Footer />
+
+  </div>
+</Layout>
